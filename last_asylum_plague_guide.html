@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Last Asylum: Plague — Alliance Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Barlow:wght@300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0d0e10;--ink2:#13151a;--ink3:#1a1d24;
+  --panel:#1f222b;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#d6d8e0;--text2:#8a8e9a;--text3:#555966;
+  --mono:'Share Tech Mono',monospace;--display:'Barlow Condensed',sans-serif;--body:'Barlow',sans-serif;
+  --nav-w:240px;--radius:6px;
+  /* Faction colours: Warrior=red, Ranger=blue, Warlock=green */
+  --warrior:#e05252;--warrior-dim:rgba(224,82,82,.10);--warrior-bd:rgba(224,82,82,.28);
+  --ranger:#5b9cf6;--ranger-dim:rgba(91,156,246,.10);--ranger-bd:rgba(91,156,246,.28);
+  --warlock:#4caf7a;--warlock-dim:rgba(76,175,122,.10);--warlock-bd:rgba(76,175,122,.28);
+  /* Class colours: Tank=amber, Carry=violet, Support=teal — no overlap with factions */
+  --tank:#e8a83e;--tank-dim:rgba(232,168,62,.10);--tank-bd:rgba(232,168,62,.28);
+  --carry:#a78bfa;--carry-dim:rgba(167,139,250,.10);--carry-bd:rgba(167,139,250,.28);
+  --support:#3ecfb2;--support-dim:rgba(62,207,178,.10);--support-bd:rgba(62,207,178,.28);
+  /* UI gold */
+  --gold:#c9a84c;--gold-lt:#e8c96b;--gold-dim:rgba(201,168,76,.12);
+  --red:#e05252;--red-dim:rgba(224,82,82,.08);
+  --blue:#5b9cf6;--blue-dim:rgba(91,156,246,.08);
+  --teal:#3ecfb2;--teal-dim:rgba(62,207,178,.08);
+  --purple:#a78bfa;--purple-dim:rgba(167,139,250,.08);
+}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.65;display:flex;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.025;pointer-events:none;z-index:0}
+
+/* SIDEBAR */
+.sidebar{width:var(--nav-w);flex-shrink:0;position:fixed;top:0;left:0;bottom:0;background:var(--ink2);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;overflow-y:auto}
+.sb-brand{padding:22px 20px 16px;border-bottom:1px solid var(--border)}
+.sb-tag{font-family:var(--mono);font-size:9px;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-bottom:5px}
+.sb-title{font-family:var(--display);font-size:18px;font-weight:800;color:#fff;line-height:1.1}
+.sb-sub{font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:5px;letter-spacing:.08em}
+.nav-grp{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.18em;text-transform:uppercase;padding:14px 20px 5px}
+.nav-link{display:flex;align-items:center;gap:9px;padding:8px 20px;color:var(--text2);text-decoration:none;font-family:var(--display);font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;transition:color .15s,background .15s;border-left:2px solid transparent;cursor:pointer}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.nav-link.active{color:var(--gold);border-left-color:var(--gold);background:var(--gold-dim)}
+.nav-num{font-family:var(--mono);font-size:10px;color:var(--text3);width:16px;flex-shrink:0}
+.nav-link.active .nav-num{color:var(--gold)}
+.sb-foot{margin-top:auto;padding:12px 20px;border-top:1px solid var(--border);font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.06em}
+/* MAIN */
+.main{margin-left:var(--nav-w);flex:1;position:relative;z-index:1}
+/* BANNER */
+.banner{background:var(--ink2);border-bottom:1px solid var(--border);padding:44px 60px 36px;position:relative;overflow:hidden}
+.banner::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(201,168,76,.06) 0%,transparent 70%);pointer-events:none}
+.banner::after{content:'ALLIANCE\A MEMBER\A GUIDE';position:absolute;right:50px;top:50%;transform:translateY(-50%);font-family:var(--display);font-size:90px;font-weight:800;color:rgba(255,255,255,.018);line-height:.85;pointer-events:none;white-space:pre}
+.b-eye{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px}
+.b-title{font-family:var(--display);font-size:50px;font-weight:800;color:#fff;line-height:.95;letter-spacing:-.01em;margin-bottom:12px}
+.b-title span{color:var(--gold)}
+.b-desc{font-size:14px;color:var(--text2);max-width:520px;line-height:1.6}
+.b-meta{display:flex;gap:20px;margin-top:20px;flex-wrap:wrap}
+.b-stat-n{font-family:var(--display);font-size:24px;font-weight:700;color:var(--gold-lt);line-height:1}
+.b-stat-l{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase}
+/* CONTENT */
+.content{padding:0 60px 80px;overflow-x:hidden}
+.section{padding-top:56px}
+.sec-hdr{display:flex;align-items:flex-end;gap:14px;margin-bottom:26px;padding-bottom:13px;border-bottom:1px solid var(--border)}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.15em;padding-bottom:3px}
+.sec-title{font-family:var(--display);font-size:32px;font-weight:800;color:#fff;line-height:1}
+.sec-sub{font-size:13px;color:var(--text3);margin-left:auto;text-align:right;max-width:250px;line-height:1.4;padding-bottom:3px}
+.blabel{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:.18em;text-transform:uppercase;margin-bottom:11px;margin-top:24px;display:flex;align-items:center;gap:10px}
+.blabel::after{content:'';flex:1;height:1px;background:var(--border)}
+.slabel{font-family:var(--mono);font-size:10px;color:var(--text2);letter-spacing:.1em;text-transform:uppercase;margin:14px 0 7px;font-weight:600}
+/* GRIDS */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+/* CARDS */
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;position:relative}
+.ct-warrior{border-top:2px solid var(--warrior)}.ct-ranger{border-top:2px solid var(--ranger)}.ct-warlock{border-top:2px solid var(--warlock)}
+.ct-tank{border-top:2px solid var(--tank)}.ct-carry{border-top:2px solid var(--carry)}.ct-support{border-top:2px solid var(--support)}
+.ct-gold{border-top:2px solid var(--gold)}.ct-red{border-top:2px solid var(--red)}.ct-blue{border-top:2px solid var(--blue)}
+.ctitle{font-family:var(--display);font-size:14px;font-weight:700;color:#fff;letter-spacing:.04em;text-transform:uppercase;margin-bottom:9px}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.card ul li{font-size:13px;color:var(--text2);padding-left:13px;position:relative;line-height:1.4}
+.card ul li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:10px;top:2px}
+.card p{font-size:13px;color:var(--text2);line-height:1.5}
+/* BADGES */
+.badge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:2px 7px;border-radius:3px;font-weight:500;white-space:nowrap}
+.bw{background:var(--warrior-dim);color:var(--warrior);border:1px solid var(--warrior-bd)}
+.br{background:var(--ranger-dim);color:var(--ranger);border:1px solid var(--ranger-bd)}
+.bwk{background:var(--warlock-dim);color:var(--warlock);border:1px solid var(--warlock-bd)}
+.bt{background:var(--tank-dim);color:var(--tank);border:1px solid var(--tank-bd)}
+.bc{background:var(--carry-dim);color:var(--carry);border:1px solid var(--carry-bd)}
+.bs{background:var(--support-dim);color:var(--support);border:1px solid var(--support-bd)}
+.bg{background:var(--gold-dim);color:var(--gold-lt);border:1px solid rgba(201,168,76,.25)}
+.bd{background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border)}
+.bteal{background:var(--teal-dim);color:var(--teal);border:1px solid rgba(62,207,178,.25)}
+.bred{background:var(--red-dim);color:var(--red);border:1px solid rgba(224,82,82,.2)}
+.bblue{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(91,156,246,.2)}
+.bpurp{background:var(--purple-dim);color:var(--purple);border:1px solid rgba(167,139,250,.2)}
+/* CLASS TEXT */
+.cls-tank{color:var(--tank)}.cls-carry{color:var(--carry)}.cls-support{color:var(--support)}
+/* BOXES */
+.tip,.warn,.info{display:flex;gap:12px;padding:12px 15px;border-radius:var(--radius);margin:12px 0;font-size:13px;line-height:1.55}
+.tip{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);border-left:3px solid var(--gold)}
+.warn{background:rgba(224,82,82,.06);border:1px solid rgba(224,82,82,.18);border-left:3px solid var(--red)}
+.info{background:rgba(91,156,246,.06);border:1px solid rgba(91,156,246,.18);border-left:3px solid var(--blue)}
+.tip-i{font-family:var(--mono);font-size:11px;font-weight:700;flex-shrink:0;padding-top:1px;color:var(--gold)}
+.warn-i{font-family:var(--mono);font-size:11px;font-weight:700;flex-shrink:0;padding-top:1px;color:var(--red)}
+.info-i{font-family:var(--mono);font-size:11px;font-weight:700;flex-shrink:0;padding-top:1px;color:var(--blue)}
+.tip b,.warn b,.info b{color:#fff;font-weight:500}
+/* PRIORITY LIST */
+.plist{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+.pi{display:flex;border-bottom:1px solid var(--border)}.pi:last-child{border-bottom:none}
+.pin{font-family:var(--mono);font-size:12px;color:var(--gold);width:42px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--gold-dim);border-right:1px solid rgba(201,168,76,.15)}
+.pic{padding:10px 14px;flex:1}
+.pit{font-family:var(--display);font-size:13px;font-weight:700;color:#fff;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.pid{font-size:12px;color:var(--text2);line-height:1.4}
+/* COUNTER ROW */
+.crow{display:flex;align-items:center;gap:9px;padding:9px 12px;border-bottom:1px solid var(--border);font-size:13px}
+.crow:last-child{border-bottom:none}
+.carr{font-family:var(--mono);font-size:11px;color:var(--text3);flex:1;text-align:center}
+/* MILESTONES */
+.mrow{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.ms{font-family:var(--display);font-size:20px;font-weight:700;color:var(--gold-lt);background:var(--gold-dim);border:1px solid rgba(201,168,76,.2);border-radius:var(--radius);padding:9px 22px}
+/* SQUAD */
+.squad{background:var(--panel);border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden;margin-bottom:12px}
+.squad-hdr{padding:12px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.squad-title{font-family:var(--display);font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.squad-body{padding:12px 14px;display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.hslot{text-align:center;padding:8px 5px;background:var(--ink3);border-radius:var(--radius);border:1px solid var(--border)}
+.hslot-r{font-family:var(--mono);font-size:8.5px;color:var(--text3);letter-spacing:.09em;text-transform:uppercase;margin-bottom:3px}
+.hslot-n{font-family:var(--display);font-size:13px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:3px}
+.hslot-t{font-size:11px;color:var(--text2)}
+/* TABLE */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:var(--ink2);padding:8px 11px;text-align:left;border-bottom:1px solid var(--border2)}
+tbody tr{border-bottom:1px solid var(--border);transition:background .1s}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+tbody tr:last-child{border-bottom:none}
+tbody td{padding:7px 11px;color:var(--text);vertical-align:middle}
+tbody td:first-child{font-family:var(--mono);font-size:11px;color:var(--text2)}
+.tc{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--panel);margin-bottom:4px}.tc td:nth-child(3){white-space:nowrap}
+/* PHASE TABLE */
+.ptable{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--panel);margin-bottom:14px;width:100%}
+.ptable-inner{width:100%;border-collapse:collapse}
+.ptable-inner th{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:var(--ink2);padding:8px 11px;text-align:left;border-bottom:1px solid var(--border2)}
+.ptable-inner td{padding:10px 11px;font-size:12.5px;color:var(--text2);line-height:1.4;vertical-align:top;border-bottom:1px solid var(--border)}
+.ptable-inner tr:last-child td{border-bottom:none}
+.ptable-inner tr:hover td{background:rgba(255,255,255,.01)}
+.phase-badge-cell{white-space:nowrap;width:95px}
+.ptags{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.ptag{font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border)}
+/* TIER BLOCKS */
+.tblock{margin-bottom:13px}
+.thdr{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:var(--radius) var(--radius) 0 0;border:1px solid var(--border);border-bottom:none}
+.thdr.t1{background:rgba(62,207,178,.07);border-top:2px solid var(--teal)}
+.thdr.t2{background:rgba(91,156,246,.07);border-top:2px solid var(--blue)}
+.thdr.t3{background:rgba(201,168,76,.07);border-top:2px solid var(--gold)}
+.thdr.t4{background:rgba(224,82,82,.07);border-top:2px solid var(--red)}
+.thdr.t5{background:rgba(255,255,255,.03);border-top:2px solid var(--text3)}
+.tlbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.t1 .tlbl{color:var(--teal)}.t2 .tlbl{color:var(--blue)}.t3 .tlbl{color:var(--gold)}.t4 .tlbl{color:var(--red)}.t5 .tlbl{color:var(--text3)}
+.tname{font-family:var(--display);font-size:13px;font-weight:700;color:#fff;letter-spacing:.04em;text-transform:uppercase}
+.tpri{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--text3)}
+.tbody2{border:1px solid var(--border);border-radius:0 0 var(--radius) var(--radius);overflow:hidden;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tbody1{border:1px solid var(--border);border-radius:0 0 var(--radius) var(--radius);overflow:hidden;padding:12px}
+/* EVENTS */
+.evcard{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:12px}
+.evhdr{padding:11px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.evtitle{font-family:var(--display);font-size:15px;font-weight:800;color:#fff;letter-spacing:.04em;text-transform:uppercase}
+.evtype{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--text3);margin-top:2px}
+.evbody{padding:12px 16px}
+.evcols{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:9px}
+.evli{font-size:13px;color:var(--text2);padding-left:13px;position:relative;line-height:1.4;margin-bottom:4px}
+.evli::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:10px;top:2px}
+.evlbl{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+/* MINISTER */
+.mcard{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.mtitle{font-family:var(--display);font-size:13px;font-weight:700;color:#fff;letter-spacing:.04em;text-transform:uppercase;margin-bottom:7px}
+.mbuff{font-family:var(--mono);font-size:12px;padding:3px 0;border-bottom:1px solid var(--border);color:var(--text2)}
+.mbuff:last-of-type{border-bottom:none}
+.mbuff span{color:#fff;font-weight:600}
+.mtip{font-size:12px;color:var(--text3);margin-top:7px;line-height:1.4}
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:20px 0}
+/* LANG DISPLAY */
+
+
+
+/* ANIM */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;animation:fadeUp .4s ease forwards}
+/* RESPONSIVE */
+@media(max-width:900px){.sidebar{display:none}.main{margin-left:0}.banner,.content{padding-left:24px;padding-right:24px}.g3{grid-template-columns:1fr 1fr}.sec-sub{display:none}}
+@media(max-width:600px){.g3,.g2,.squad-body,.evcols{grid-template-columns:1fr}.b-title{font-size:34px}.banner::after{display:none}.phdr,.prow{grid-template-columns:70px 1fr}.phdr span:last-child,.prow .pcell:last-child{display:none}}
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-tag">Alliance Docs</div>
+    <div class="sb-title">Last Asylum<br>Plague</div>
+    <div class="sb-sub">// guide v2.0</div>
+  </div>
+  <div class="nav-grp">Core Systems</div>
+  <a class="nav-link" href="#heroes"><span class="nav-num">01</span>Heroes</a>
+  <a class="nav-link" href="#equipment"><span class="nav-num">02</span>Equipment</a>
+  <a class="nav-link" href="#raven"><span class="nav-num">03</span>Raven</a>
+  <a class="nav-link" href="#technologies"><span class="nav-num">04</span>Technologies</a>
+  <a class="nav-link" href="#soldiers"><span class="nav-num">05</span>Soldiers</a>
+  <a class="nav-link" href="#buildings"><span class="nav-num">06</span>Buildings</a>
+  <div class="nav-grp">Combat & Events</div>
+  <a class="nav-link" href="#combat"><span class="nav-num">07</span>Combat</a>
+  <a class="nav-link" href="#alliance"><span class="nav-num">08</span>Alliance Duel</a>
+  <a class="nav-link" href="#events"><span class="nav-num">09</span>Events</a>
+  <a class="nav-link" href="#systems"><span class="nav-num">10</span>Systems & Tips</a>
+  <div class="sb-foot">BATTLE POWER // ALLIANCE OPS<br>Last Asylum: Plague — 2026</div>
+</nav>
+
+<div class="main">
+<div class="banner">
+  <div class="b-eye">Alliance Member Quick Reference — May 2026</div>
+  <h1 class="b-title">Last Asylum:<br><span>Plague</span></h1>
+  <p class="b-desc">A comprehensive guide covering heroes, equipment, Raven, technologies, soldiers, buildings, events and advanced systems.</p>
+  <div class="b-meta">
+    <div><div class="b-stat-n">10</div><div class="b-stat-l">Sections</div></div>
+    <div><div class="b-stat-n">13</div><div class="b-stat-l">UR Heroes</div></div>
+    <div><div class="b-stat-n">T10</div><div class="b-stat-l">Max troop tier</div></div>
+    <div><div class="b-stat-n">+20%</div><div class="b-stat-l">Full-faction bonus</div></div>
+  </div>
+</div>
+
+<div class="content">
+
+<section class="section" id="heroes">
+<div class="sec-hdr">
+  <div><div class="sec-num">01 // HEROES</div><h2 class="sec-title">Heroes</h2></div>
+  <div class="sec-sub">Your squad of 5 defines almost all battle power.</div>
+</div>
+
+<div class="blabel">Classes</div>
+<div class="g3">
+  <div class="card ct-tank">
+    <div class="ctitle" style="color:var(--tank)">🛡️ Tank</div>
+    <ul>
+      <li>Low attack, high HP & defense</li>
+      <li>Stands frontline — absorbs all damage</li>
+      <li>Protects carry & support in backrow</li>
+      <li>Gear priority: <strong style='color:#fff'>Armor → Boots</strong></li>
+    </ul>
+  </div>
+  <div class="card ct-carry">
+    <div class="ctitle" style="color:var(--carry)">🪓 Carry (DPS)</div>
+    <ul>
+      <li>High attack, low HP — fragile but deadly</li>
+      <li>Responsible for majority of damage</li>
+      <li>Relies on tanks staying alive</li>
+      <li>Gear priority: <strong style='color:#fff'>Weapon → Gauntlets</strong></li>
+    </ul>
+  </div>
+  <div class="card ct-support">
+    <div class="ctitle" style="color:var(--support)">⚗️ Support</div>
+    <ul>
+      <li>Balanced stats, utility-focused</li>
+      <li>Buffs attack, defense or provides healing</li>
+      <li>Weak alone, powerful in a full squad</li>
+      <li>Amplifies every other hero constantly</li>
+    </ul>
+  </div>
+</div>
+
+<div class="blabel">Factions & Counter System</div>
+<div class="g2">
+  <div class="tc">
+    <div class="crow"><span class="badge bw">Warrior</span><span class="carr">→ takes −20% dmg from</span><span class="badge bwk">Warlock</span></div>
+    <div class="crow"><span class="badge br">Ranger</span><span class="carr">→ takes −20% dmg from</span><span class="badge bw">Warrior</span></div>
+    <div class="crow"><span class="badge bwk">Warlock</span><span class="carr">→ takes −20% dmg from</span><span class="badge br">Ranger</span></div>
+  </div>
+  <div class="tc"><table><thead><tr><th>Same-faction heroes</th><th>Bonus</th></tr></thead>
+  <tbody>
+    <tr><td>3 heroes</td><td><span class="badge bteal">+5%</span></td></tr>
+    <tr><td>3+2 split</td><td><span class="badge bteal">+10%</span></td></tr>
+    <tr><td>4 heroes</td><td><span class="badge bteal">+15%</span></td></tr>
+    <tr><td>5 heroes</td><td><span class="badge bg">+20%</span></td></tr>
+  </tbody></table></div>
+</div>
+<div class="tip"><span class="tip-i">RULE</span><span>Always aim for at least 3 heroes of the same faction. Ideal: 5 of one faction (+20%) or a 3+2 split (+10%). Never run random factions — the stat loss is significant.</span></div>
+
+<div class="blabel">Complete Hero Roster</div>
+<div class="slabel">UR Heroes</div>
+<div class="tw"><div class="tc" style="margin-bottom:12px">
+<table><thead><tr>
+<th>Hero</th><th>Faction</th><th>Class</th><th>How to Unlock</th><th>Notes</th>
+</tr></thead><tbody>
+<tr>
+<td><strong style="color:#fff">Arthur</strong></td>
+<td><span class="badge bw">Warrior</span></td>
+<td style="color:var(--tank);white-space:nowrap">🛡️ Tank</td>
+<td style="font-size:11.5px;color:var(--text3)">Tavern (always)</td>
+<td>Best tank in game. Team-wide dmg reduction, HP-scaling shield, AoE ultimate.</td>
+</tr>
+<tr>
+<td><strong style="color:#fff">Marlena</strong></td>
+<td><span class="badge bw">Warrior</span></td>
+<td style="color:var(--carry);white-space:nowrap">🪓 Carry</td>
+<td style="font-size:11.5px;color:var(--text3)">1st Top-Up / Tavern</td>
+<td>Primary DPS. Sword-wind AoE, energy dmg passive.</td>
+</tr>
+<tr>
+<td><strong style="color:#fff">Harper</strong></td>
+<td><span class="badge bw">Warrior</span></td>
+<td style="color:var(--support);white-space:nowrap">⚗️ Support</td>
+<td style="font-size:11.5px;color:var(--text3)">Daily Offer Day 22</td>
+<td>Best support for Warrior lineups. Native Warrior faction synergy.</td>
+</tr>
+<tr>
+<td><strong style="color:#fff">Daskal</strong></td>
+<td><span class="badge bw">Warrior</span></td>
+<td style="color:var(--tank);white-space:nowrap">🛡️ Tank</td>
+<td style="font-size:11.5px;color:var(--text3)">Daily Offer Day 29</td>
+<td>Strong secondary Warrior tank. Shield scales on DEF.</td>
+</tr>
+<tr>
+<td><strong style="color:#fff">Zoya</strong></td>
+<td><span class="badge bw">Warrior</span></td>
+<td style="color:var(--carry);white-space:nowrap">🪓 Carry</td>
+<td style="font-size:11.5px;color:var(--text3)">Daily Offer Day 57</td>
+<td>Warrior carry for full-Warrior lineups.</td>
+</tr>
+<tr>
+<td><strong style="color:#fff">Shadow</strong></td>
+<td><span class="badge br">Ranger</span></td>
+<td style="color:var(--tank);white-space:nowrap">🛡️ Tank</td>
+<td style="font-size:11.5px;color:var(--text3)">Packs / Tavern later</td>
+<td>High HP hybrid tank. Energy dmg reduction passive.</td>
+</tr>
+<tr>
+<td><strong style="color:#fff">Louis</strong></td>
+<td><span class="badge br">Ranger</span></td>
+<td style="color:var(--tank);white-space:nowrap">🛡️ Tank</td>
+<td style="font-size:11.5px;color:var(--text3)">Daily Offer Day 64</td>
+<td>Ranger tank for Ranger-faction lineups.</td>
+</tr>
+<tr>
+<td><strong style="color:#fff">Red Lady</strong></td>
+<td><span class="badge br">Ranger</span></td>
+<td style="color:var(--carry);white-space:nowrap">🪓 Carry</td>
+<td style="font-size:11.5px;color:var(--text3)">Daily Offer Day 36</td>
+<td>Ranger carry with burst damage focus.</td>
+</tr>
+<tr>
+<td><strong style="color:#fff">Bell</strong></td>
+<td><span class="badge br">Ranger</span></td>
+<td style="color:var(--support);white-space:nowrap">⚗️ Support</td>
+<td style="font-size:11.5px;color:var(--text3)">Daily Offer Day 71</td>
+<td>Best support for Ranger lineups. Native Ranger faction synergy.</td>
+</tr>
+<tr>
+<td><strong style="color:#fff">Cynthia</strong></td>
+<td><span class="badge br">Ranger</span></td>
+<td style="color:var(--carry);white-space:nowrap">🪓 Carry</td>
+<td style="font-size:11.5px;color:var(--text3)">Daily Offer / VIP / Events</td>
+<td>Strong Ranger carry.</td>
+</tr>
+<tr>
+<td><strong style="color:#fff">Annie</strong></td>
+<td><span class="badge bwk">Warlock</span></td>
+<td style="color:var(--carry);white-space:nowrap">🪓 Carry</td>
+<td style="font-size:11.5px;color:var(--text3)">Hero Pass Day 15</td>
+<td>Warlock carry. Available early via Hero Pass.</td>
+</tr>
+<tr>
+<td><strong style="color:#fff">Jester</strong></td>
+<td><span class="badge bwk">Warlock</span></td>
+<td style="color:var(--carry);white-space:nowrap">🪓 Carry</td>
+<td style="font-size:11.5px;color:var(--text3)">Available ~Day 14</td>
+<td>Warlock carry. Recovers 10% energy in mixed 3+2 compositions.</td>
+</tr>
+<tr>
+<td><strong style="color:#fff">Brian</strong></td>
+<td><span class="badge bwk">Warlock</span></td>
+<td style="color:var(--tank);white-space:nowrap">🛡️ Tank</td>
+<td style="font-size:11.5px;color:var(--text3)">Daily Offer pack</td>
+<td>Primary Warlock tank. Core for full-Warlock lineups.</td>
+</tr>
+<tr>
+<td><strong style="color:#fff">Billy</strong></td>
+<td><span class="badge bwk">Warlock</span></td>
+<td style="color:var(--tank);white-space:nowrap">🛡️ Tank</td>
+<td style="font-size:11.5px;color:var(--text3)">Available ~Day 85</td>
+<td>Second Warlock tank for late-game Warlock squads.</td>
+</tr>
+<tr>
+<td><strong style="color:#fff">Nicole</strong></td>
+<td><span class="badge bwk">Warlock</span></td>
+<td style="color:var(--support);white-space:nowrap">⚗️ Support</td>
+<td style="font-size:11.5px;color:var(--text3)">Hero Pass Day 99</td>
+<td>Best support for Warlock lineups. Native Warlock faction synergy.</td>
+</tr>
+</tbody></table></div></div>
+<div class="slabel">SSR Heroes</div>
+<div class="tw"><div class="tc" style="margin-bottom:12px"><table><thead><tr><th>Hero</th><th>Faction</th><th>Class</th><th>Notes</th></tr></thead><tbody><tr><td><strong style="color:#fff">Bella</strong></td><td><span class="badge bw">Warrior</span></td><td style="color:var(--tank)">🛡️ Tank</td><td>CC, reduces ally dmg taken & enemy ATK. Best non-UR tank.</td></tr><tr><td><strong style="color:#fff">Claire</strong></td><td><span class="badge bw">Warrior</span></td><td style="color:var(--carry)">🪓 Carry</td><td>Boosts dmg of 3 highest-ATK Warriors. AoE sword ultimate.</td></tr><tr><td><strong style="color:#fff">Kesso</strong></td><td><span class="badge bw">Warrior</span></td><td style="color:var(--carry)">🪓 Carry</td><td>Warrior carry. Solid early option.</td></tr><tr><td><strong style="color:#fff">Sivir</strong></td><td><span class="badge bw">Warrior</span></td><td style="color:var(--carry)">🪓 Carry</td><td>Generic Warrior DPS. Replace with UR carry when available.</td></tr><tr><td><strong style="color:#fff">Lucius</strong></td><td><span class="badge bw">Warrior</span></td><td style="color:var(--tank)">🛡️ Tank</td><td>Warrior tank. Viable early off-tank.</td></tr><tr><td><strong style="color:#fff">Celia</strong></td><td><span class="badge bw">Warrior</span></td><td style="color:var(--support)">⚗️ Support</td><td>Warrior support placeholder until Harper is available.</td></tr><tr><td><strong style="color:#fff">Bestar</strong></td><td><span class="badge br">Ranger</span></td><td style="color:var(--carry)">🪓 Carry</td><td>Bleed specialist. Ghost cats ultimate. Excellent in long fights.</td></tr><tr><td><strong style="color:#fff">Hastar</strong></td><td><span class="badge br">Ranger</span></td><td style="color:var(--carry)">🪓 Carry</td><td>Pairs with Bestar for sustained bleed damage.</td></tr><tr><td><strong style="color:#fff">Ash</strong></td><td><span class="badge br">Ranger</span></td><td style="color:var(--carry)">🪓 Carry</td><td>Physical Ranger carry. Weakest SSR carry — replace early.</td></tr><tr><td><strong style="color:#fff">Grenwald</strong></td><td><span class="badge bwk">Warlock</span></td><td style="color:var(--carry)">🪓 Carry</td><td>Glass-cannon Warlock DPS. High burst. Needs protection.</td></tr><tr><td><strong style="color:#fff">Griffith</strong></td><td><span class="badge bwk">Warlock</span></td><td style="color:var(--tank)">🛡️ Tank</td><td>Warlock tank for SSR-level Warlock squads.</td></tr><tr><td><strong style="color:#fff">Stellar</strong></td><td><span class="badge bwk">Warlock</span></td><td style="color:var(--support)">⚗️ Support</td><td>Emergency heal on death. Monster dmg buff. Warlock synergy only activates in Warlock-majority squads.</td></tr></tbody></table></div></div>
+
+<div class="slabel">SR Heroes (early game only)</div>
+<div class="tw"><div class="tc" style="margin-bottom:12px"><table><thead><tr><th>Hero</th><th>Faction</th><th>Class</th><th>Notes</th></tr></thead><tbody><tr><td><span style="color:var(--text2)">Durant</span></td><td><span class="badge bw">Warrior</span></td><td style="color:var(--tank)">🛡️ Tank</td><td>Filler only. Do not invest beyond filling slots.</td></tr><tr><td><span style="color:var(--text2)">William</span></td><td><span class="badge br">Ranger</span></td><td style="color:var(--carry)">🪓 Carry</td><td>Filler only. Do not invest beyond filling slots.</td></tr><tr><td><span style="color:var(--text2)">Robin</span></td><td><span class="badge br">Ranger</span></td><td style="color:var(--carry)">🪓 Carry</td><td>Filler only. Do not invest beyond filling slots.</td></tr><tr><td><span style="color:var(--text2)">Kafa</span></td><td><span class="badge bwk">Warlock</span></td><td style="color:var(--carry)">🪓 Carry</td><td>Filler only. Do not invest beyond filling slots.</td></tr></tbody></table></div></div>
+<div class="warn"><span class="warn-i">!</span><span><b>Do not invest in SR heroes beyond filling slots.</b> No stars, no skill books, no gear. All resources go to SSR and UR heroes exclusively.</span></div>
+
+<div class="blabel">Recommended Squad Builds</div>
+<div class="info"><span class="info-i">INFO</span><span>The squads below are AI-generated suggestions based on faction synergy and class composition. Treat them as a starting point, not a definitive answer — a deeper analysis of your specific heroes, their star levels, and skill development will always yield a better result.</span></div>
+<div class="squad">
+  <div class="squad-hdr" style="background:linear-gradient(135deg,rgba(201,168,76,.14),rgba(201,168,76,.03))">
+    <div class="squad-title">Warrior Squad — Full Meta (+20%)</div>
+    <span class="badge bg">Best in Meta · F2P Accessible</span>
+  </div>
+  <div class="squad-body"><div class="hslot"><div class="hslot-r">Slot 1 · Front</div><div class="hslot-n">Arthur</div><div class="hslot-t">UR · 🛡️ Warrior Tank</div></div><div class="hslot"><div class="hslot-r">Slot 2 · Front</div><div class="hslot-n">Daskal</div><div class="hslot-t">UR · 🛡️ Warrior Tank</div></div><div class="hslot"><div class="hslot-r">Slot 3 · Back</div><div class="hslot-n">Marlena</div><div class="hslot-t">UR · 🪓 Warrior Carry</div></div><div class="hslot"><div class="hslot-r">Slot 4 · Back</div><div class="hslot-n">Zoya</div><div class="hslot-t">UR · 🪓 Warrior Carry</div></div><div class="hslot"><div class="hslot-r">Slot 5 · Back</div><div class="hslot-n">Harper</div><div class="hslot-t">UR · ⚗️ Warrior Support</div></div></div>
+</div>
+<p style="font-size:11.5px;color:var(--text3);margin:-6px 0 13px;font-family:var(--mono);padding:0 4px">All 5 Warriors → +20% all stats. Harper as support synergizes natively with the Warrior faction. Daskal unlocks Day 29, Zoya Day 57.</p><div class="squad">
+  <div class="squad-hdr" style="background:linear-gradient(135deg,rgba(91,156,246,.10),rgba(91,156,246,.02))">
+    <div class="squad-title">Warrior Core — Arthur + Marlena + Harper</div>
+    <span class="badge bblue">All-Warrior · F2P Early Build</span>
+  </div>
+  <div class="squad-body"><div class="hslot"><div class="hslot-r">Slot 1 · Front</div><div class="hslot-n">Arthur</div><div class="hslot-t">UR · 🛡️ Warrior Tank</div></div><div class="hslot"><div class="hslot-r">Slot 2 · Front</div><div class="hslot-n">Bella</div><div class="hslot-t">SSR · 🛡️ Warrior Tank</div></div><div class="hslot"><div class="hslot-r">Slot 3 · Back</div><div class="hslot-n">Marlena</div><div class="hslot-t">UR · 🪓 Warrior Carry</div></div><div class="hslot"><div class="hslot-r">Slot 4 · Back</div><div class="hslot-n">Claire</div><div class="hslot-t">SSR · 🪓 Warrior Carry</div></div><div class="hslot"><div class="hslot-r">Slot 5 · Back</div><div class="hslot-n">Harper</div><div class="hslot-t">UR · ⚗️ Warrior Support</div></div></div>
+</div>
+<p style="font-size:11.5px;color:var(--text3);margin:-6px 0 13px;font-family:var(--mono);padding:0 4px">All 5 Warriors → +20%. Claire boosts the 3 highest-ATK Warriors — strong synergy in this lineup.</p><div class="squad">
+  <div class="squad-hdr" style="background:linear-gradient(135deg,rgba(91,156,246,.10),rgba(91,156,246,.02))">
+    <div class="squad-title">Ranger Squad — Counter to Warriors (+20%)</div>
+    <span class="badge br">Counter to Warriors</span>
+  </div>
+  <div class="squad-body"><div class="hslot"><div class="hslot-r">Slot 1 · Front</div><div class="hslot-n">Shadow</div><div class="hslot-t">UR · 🛡️ Ranger Tank</div></div><div class="hslot"><div class="hslot-r">Slot 2 · Front</div><div class="hslot-n">Louis</div><div class="hslot-t">UR · 🛡️ Ranger Tank</div></div><div class="hslot"><div class="hslot-r">Slot 3 · Back</div><div class="hslot-n">Red Lady</div><div class="hslot-t">UR · 🪓 Ranger Carry</div></div><div class="hslot"><div class="hslot-r">Slot 4 · Back</div><div class="hslot-n">Cynthia</div><div class="hslot-t">UR · 🪓 Ranger Carry</div></div><div class="hslot"><div class="hslot-r">Slot 5 · Back</div><div class="hslot-n">Bell</div><div class="hslot-t">UR · ⚗️ Ranger Support</div></div></div>
+</div>
+<p style="font-size:11.5px;color:var(--text3);margin:-6px 0 13px;font-family:var(--mono);padding:0 4px">All 5 Rangers → +20%. Takes −20% dmg from Warriors. Shadow and Bell unlock later in server progression.</p><div class="squad">
+  <div class="squad-hdr" style="background:linear-gradient(135deg,rgba(76,175,122,.10),rgba(76,175,122,.02))">
+    <div class="squad-title">Warlock Squad — Counter to Rangers (+20%)</div>
+    <span class="badge bwk">Counter to Rangers</span>
+  </div>
+  <div class="squad-body"><div class="hslot"><div class="hslot-r">Slot 1 · Front</div><div class="hslot-n">Brian</div><div class="hslot-t">UR · 🛡️ Warlock Tank</div></div><div class="hslot"><div class="hslot-r">Slot 2 · Front</div><div class="hslot-n">Billy</div><div class="hslot-t">UR · 🛡️ Warlock Tank</div></div><div class="hslot"><div class="hslot-r">Slot 3 · Back</div><div class="hslot-n">Jester</div><div class="hslot-t">UR · 🪓 Warlock Carry</div></div><div class="hslot"><div class="hslot-r">Slot 4 · Back</div><div class="hslot-n">Annie</div><div class="hslot-t">UR · 🪓 Warlock Carry</div></div><div class="hslot"><div class="hslot-r">Slot 5 · Back</div><div class="hslot-n">Nicole</div><div class="hslot-t">UR · ⚗️ Warlock Support</div></div></div>
+</div>
+<p style="font-size:11.5px;color:var(--text3);margin:-6px 0 13px;font-family:var(--mono);padding:0 4px">All 5 Warlocks → +20%. Takes −20% dmg from Rangers. Nicole's and Stellar's Warlock synergy fully activate here. Billy unlocks ~Day 85.</p>
+
+<div class="blabel">Squad Progression Roadmap (F2P / Light Spend)</div>
+<div class="info" style="margin-bottom:14px"><span class="info-i">INFO</span><span>The following progression timelines are based on community research (credit: [BOSS] Dawar). Server age refers to how old your game server is, not your personal playtime. All UR heroes unlock via Daily Offer packs unless noted otherwise.</span></div>
+
+<div class="card ct-warrior" style="margin-bottom:10px">
+  <div class="ctitle" style="color:var(--warrior)">⚔️ Warrior Path — Easiest, recommended for F2P</div>
+  <div class="tw"><table><thead><tr><th>Stage</th><th>Server Age</th><th>Lineup</th></tr></thead><tbody>
+    <tr><td>Starting</td><td>Day 1–7</td><td>Arthur · Bella (temp) · Claire · Celia (temp) · Sivir (temp)</td></tr>
+    <tr><td>Early game</td><td>Day 8–22</td><td>Arthur · Lucius · Claire · Celia (temp) · Sivir (temp)</td></tr>
+    <tr><td>Mid-game</td><td>Day 22–66</td><td>Arthur · Lucius · Claire · Celia (temp) · <strong style="color:var(--gold-lt)">Harper (UR)</strong></td></tr>
+    <tr><td>Late mid-game</td><td>Day 29–57</td><td>Arthur · <strong style="color:var(--gold-lt)">Daskal (UR)</strong> · <strong style="color:var(--gold-lt)">Marlena (UR)</strong> · Claire / Cynthia (temp) · Harper</td></tr>
+    <tr><td>Late game</td><td>Day 57+</td><td>Arthur · Daskal · Marlena · <strong style="color:var(--gold-lt)">Zoya (UR)</strong> · Harper — full Warrior, +20% bonus</td></tr>
+  </tbody></table></div>
+  <p style="font-size:12px;color:var(--text3);margin-top:8px">Temp hero = invest max skill level 8–12 only, no stars, no gear beyond early filler.</p>
+</div>
+
+<div class="card ct-ranger" style="margin-bottom:10px">
+  <div class="ctitle" style="color:var(--ranger)">🏹 Ranger Path — Stronger mid-game counter to Warriors</div>
+  <div class="tw"><table><thead><tr><th>Stage</th><th>Server Age</th><th>Lineup</th></tr></thead><tbody>
+    <tr><td>Starting</td><td>Day 1–7</td><td>Arthur (temp) · Bella (temp) · Ash (temp) · Celia (temp) · Bestar (temp)</td></tr>
+    <tr><td>Early</td><td>Day 8–22</td><td>Arthur (temp) · <strong style="color:var(--gold-lt)">Shadow (UR)</strong> · Cynthia · Ash (temp) · Bestar (temp)</td></tr>
+    <tr><td>Late mid</td><td>Day 36–64</td><td>Shadow · Arthur (temp) · Cynthia · <strong style="color:var(--gold-lt)">Red Lady (UR)</strong> · Ash (temp)</td></tr>
+    <tr><td>Late game</td><td>Day 71+</td><td><strong style="color:var(--gold-lt)">Louis (UR)</strong> · Shadow · Cynthia · Red Lady · <strong style="color:var(--gold-lt)">Bell (UR)</strong> — full Ranger, +20%</td></tr>
+  </tbody></table></div>
+</div>
+
+<div class="card ct-warlock" style="margin-bottom:10px">
+  <div class="ctitle" style="color:var(--warlock)">🔮 Warlock Path — Hardest, most temp-hero reliant</div>
+  <div class="tw"><table><thead><tr><th>Stage</th><th>Server Age</th><th>Lineup</th></tr></thead><tbody>
+    <tr><td>Starting</td><td>Day 1–15</td><td>Arthur (temp) · Hastar (temp) · Stellar (temp) · Celia (temp) · Claire (temp)</td></tr>
+    <tr><td>Early</td><td>Day 15–43</td><td>Arthur (temp) · Hastar (temp) · <strong style="color:var(--gold-lt)">Annie (UR)</strong> · Stellar (temp) · <strong style="color:var(--gold-lt)">Jester (UR)</strong></td></tr>
+    <tr><td>Mid</td><td>Day 43–85</td><td><strong style="color:var(--gold-lt)">Brian (UR)</strong> · Hastar (temp) · Annie · Stellar (temp) · Jester</td></tr>
+    <tr><td>Late mid</td><td>Day 85–99</td><td>Brian · <strong style="color:var(--gold-lt)">Billy (UR)</strong> · Annie · Stellar (temp) · Jester</td></tr>
+    <tr><td>Late game</td><td>Day 99+</td><td>Brian · Billy · Annie · <strong style="color:var(--gold-lt)">Nicole (UR)</strong> · Jester — full Warlock, +20%</td></tr>
+  </tbody></table></div>
+</div>
+<div class="blabel">Investment Philosophy</div>
+<div class="tip"><span class="tip-i">RULE</span><span><b>Faction first, class roles second.</b> Max your primary tank → primary carry → faction support. A maxed tank multiplies the value of every other investment. Only expand beyond your core when they are fully developed.</span></div>
+
+<div class="blabel">Optimal Positioning</div>
+<div class="tc"><table><thead><tr><th>Slot</th><th>Role</th><th>Row</th><th>Note</th></tr></thead>
+<tbody>
+  <tr><td>1</td><td>🛡️ Primary Tank</td><td><span class="badge bred">Front</span></td><td>Highest-invested hero — takes all damage first</td></tr>
+  <tr><td>2</td><td>🛡️ Secondary Tank</td><td><span class="badge bred">Front</span></td><td>Buys time for backline to deal damage</td></tr>
+  <tr><td>3</td><td>🪓 Primary Carry</td><td><span class="badge bteal">Back</span></td><td>Highest attack — safely behind frontline</td></tr>
+  <tr><td>4</td><td>🪓 Secondary Carry</td><td><span class="badge bteal">Back</span></td><td>Secondary DPS or debuff specialist</td></tr>
+  <tr><td>5</td><td>⚗️ Support</td><td><span class="badge bteal">Back</span></td><td>Buffs and heals — must match your faction</td></tr>
+</tbody></table></div>
+
+<div class="blabel">Hero Statistics &amp; Skills (from community research)</div>
+<div class="g2">
+  <div class="card ct-gold">
+    <div class="ctitle">The 5 Main Stats</div>
+    <ul>
+      <li><strong style="color:#fff">ATK</strong> — Base damage output; used in all offensive skills. High ATK = high damage.</li>
+      <li><strong style="color:#fff">HP</strong> — Total health. May be used in defensive/support skills (e.g. Arthur's shield scales on max HP).</li>
+      <li><strong style="color:#fff">DEF</strong> — Reduces incoming damage before it removes HP. Exact formula not fully documented.</li>
+      <li><strong style="color:#fff">CMD</strong> — Number of soldiers the hero brings to battle. 400 CMD = 400 soldiers deployed.</li>
+      <li><strong style="color:#fff">Level</strong> — Boosts all 4 stats. Raised using Antitoxin or by completing Expedition stages.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ctitle">6 Hidden Gear Stats</div>
+    <ul>
+      <li><strong style="color:#fff">Crit Rate</strong> — % chance to land a critical hit. Base value ~5% (not shown in hero stats screen).</li>
+      <li><strong style="color:#fff">Crit DMG</strong> — Multiplier on critical hits. Base value ~150–200% of normal damage.</li>
+      <li><strong style="color:#fff">Crit Rate Taken</strong> — % chance to avoid an incoming critical. Insufficient community data.</li>
+      <li><strong style="color:#fff">Crit DMG Taken</strong> — Reduction to crit multiplier when hit critically. Insufficient data.</li>
+      <li><strong style="color:#fff">Physical DMG RES</strong> — Reduces incoming physical damage. Boosted by Armor gear.</li>
+      <li><strong style="color:#fff">Energy DMG RES</strong> — Reduces incoming energy damage. Boosted by Boots gear.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="blabel">Skill Structure</div>
+<div class="card" style="margin-bottom:12px">
+  <p style="font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:8px">Every SSR and UR hero has <strong style="color:#fff">5 skills</strong>: 3 passive and 2 active.</p>
+  <div class="g2" style="margin-top:8px">
+    <div>
+      <p style="font-size:12px;font-family:var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Active (2)</p>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:4px">
+        <li style="font-size:13px;color:var(--text2);padding-left:13px;position:relative;line-height:1.4"><span style="position:absolute;left:0;color:var(--gold);font-size:10px;top:2px">▸</span><strong style="color:#fff">2nd skill (Ultimate)</strong> — base cooldown 15s. Largest impact, highest damage or effect.</li>
+        <li style="font-size:13px;color:var(--text2);padding-left:13px;position:relative;line-height:1.4"><span style="position:absolute;left:0;color:var(--gold);font-size:10px;top:2px">▸</span><strong style="color:#fff">3rd skill (Active)</strong> — base cooldown 5s. Fires more frequently than the ultimate.</li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-size:12px;font-family:var(--mono);color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Passive (3)</p>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:4px">
+        <li style="font-size:13px;color:var(--text2);padding-left:13px;position:relative;line-height:1.4"><span style="position:absolute;left:0;color:var(--gold);font-size:10px;top:2px">▸</span><strong style="color:#fff">1st skill</strong> — basic auto-attack. No cooldown.</li>
+        <li style="font-size:13px;color:var(--text2);padding-left:13px;position:relative;line-height:1.4"><span style="position:absolute;left:0;color:var(--gold);font-size:10px;top:2px">▸</span><strong style="color:#fff">4th skill</strong> — always active; sometimes a team aura.</li>
+        <li style="font-size:13px;color:var(--text2);padding-left:13px;position:relative;line-height:1.4"><span style="position:absolute;left:0;color:var(--gold);font-size:10px;top:2px">▸</span><strong style="color:#fff">5th / Bonus skill</strong> — stat passive; UR heroes also get a cooldown reduction bonus here. Unlocks at level 30 + 8★.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="tip"><span class="tip-i">TIP</span><span>Skill effects are gated behind star levels — each skill has 3 locked effects unlocked at 1★, 5★ and 10★. The jump from 9★ to 10★ is the largest single investment in the game: all 4 skill slots reach their maximum level simultaneously. Prioritize getting your primary DPS carry to 10★ first.</span></div>
+
+<div class="blabel">Attack Range</div>
+<div class="g2">
+  <div class="card">
+    <div class="ctitle">🗡️ Melee</div>
+    <ul>
+      <li>ALL tanks have melee attacks</li>
+      <li>Commands sword-and-shield soldiers</li>
+      <li>Engages the enemy frontline directly</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ctitle">🏹 Ranged</div>
+    <ul>
+      <li>All carries and supports have ranged attacks</li>
+      <li>Commands bowmen</li>
+      <li>Attack type is independent of hero position in the squad</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section class="section" id="equipment">
+<div class="sec-hdr">
+  <div><div class="sec-num">02 // EQUIPMENT</div><h2 class="sec-title">Equipment</h2></div>
+  <div class="sec-sub">4 gear slots per hero. Always target UR. SSR is transitional.</div>
+</div>
+
+<div class="blabel">Gear Slots</div>
+<div class="g2">
+  <div class="card ct-carry">
+    <div class="ctitle" style="color:var(--carry)">⚔ Weapon (Sword)</div>
+    <p>Base ATK + DEF, %ATK and %Crit Rate. Primary offensive slot. Priority for Carry heroes.</p>
+  </div>
+  <div class="card ct-tank">
+    <div class="ctitle" style="color:var(--tank)">🛡️ Armor</div>
+    <p>Base DEF + HP, %DEF, %HP and Physical DMG RES. Primary defensive slot. Priority for Tank heroes.</p>
+  </div>
+  <div class="card ct-carry">
+    <div class="ctitle" style="color:var(--carry)">🥊 Gauntlets</div>
+    <p>Base ATK + HP, %ATK and all DMG RES. Secondary offensive slot. Carry priority after Weapon.</p>
+  </div>
+  <div class="card ct-tank">
+    <div class="ctitle" style="color:var(--tank)">👟 Boots</div>
+    <p>Base DEF + HP, %DEF, %HP and Energy DMG RES. Secondary defensive slot. Tank priority after Armor.</p>
+  </div>
+</div>
+
+<div class="blabel">Priority by Class</div>
+<div class="tc"><table><thead><tr><th>Class</th><th>Upgrade Order</th><th>Rule</th></tr></thead>
+<tbody>
+  <tr><td><span class="badge bt">🛡️ Tank</span></td><td>1st Armor → 2nd Boots</td><td>Never invest in Weapon before Armor is capped</td></tr>
+  <tr><td><span class="badge bc">🪓 Carry</span></td><td>1st Weapon → 2nd Gauntlets</td><td>Never invest in Boots before Weapon is capped</td></tr>
+</tbody></table></div>
+
+<div class="blabel">Power Spike Milestones</div>
+<p style="font-size:13px;color:var(--text2);margin-bottom:9px">Gear upgrades to Level 40 using Gearstones and Herbs. After Level 40, gear can be promoted to <strong style="color:#fff">5 stars</strong> (each star requires Gearstones + Tempered Steel + Herbs, with Blueprints needed for the final step per star). Biggest power jumps at:</p>
+<div class="mrow"><div class="ms">+10</div><div class="ms">+20</div><div class="ms">+30</div><div class="ms">+40</div></div>
+<div class="tip"><span class="tip-i">TIP</span><span>Never seriously upgrade SSR gear — it is transitional. Hold materials for UR gear.</span></div>
+<div class="warn"><span class="warn-i">!</span><span><b>Common mistake:</b> Spreading upgrades evenly across all 4 slots. Max 2 slots matching the hero's role before touching the others.</span></div>
+</section>
+
+<section class="section" id="raven">
+<div class="sec-hdr">
+  <div><div class="sec-num">03 // RAVEN</div><h2 class="sec-title">Raven</h2></div>
+  <div class="sec-sub">Permanent combat buffs for your entire army. Never neglect this.</div>
+</div>
+<div class="info"><span class="info-i">INFO</span><span>Raven provides <b>permanent combat bonuses</b> affecting all troops and heroes. Three things to farm: <b>Raven Essence</b> (upgrades the Raven), <b>Raven Fruit</b> (consumed for Raven EXP), and <b>Raven Gear</b> (equips the Raven for stat bonuses).</span></div>
+
+<div class="blabel">Raven Essence — Priority Sources</div>
+<div class="plist">
+  <div class="pi"><div class="pin">01</div><div class="pic"><div class="pit">Daily Tasks</div><div class="pid">Complete 60 activity points per day → 6 Raven Essence guaranteed. Never skip.</div></div></div>
+  <div class="pi"><div class="pin">02</div><div class="pic"><div class="pit">Alliance Shop</div><div class="pid">990 Alliance Points per Essence. Earn via donations, caravans, duels and events.</div></div></div>
+  <div class="pi"><div class="pin">03</div><div class="pic"><div class="pit">Pandemic Experience</div><div class="pid">Higher difficulties earn Alliance Points → spend in Alliance Shop on Essence.</div></div></div>
+  <div class="pi"><div class="pin">04</div><div class="pic"><div class="pit">Expedition Shop</div><div class="pid">30 Essence for ~9,000 Expedition Points. Farm by completing Watchtower Expedition challenges.</div></div></div>
+  <div class="pi"><div class="pin">05</div><div class="pic"><div class="pit">Thief Hunt</div><div class="pid">50 Essence for 10,000 Lion Coins. Target Gold Thieves and Thief Leaders.</div></div></div>
+  <div class="pi"><div class="pin">06</div><div class="pic"><div class="pit">Honor Shop</div><div class="pid">Earnable from Elixir Battles, Royal City Scramble, Destiny Arena, Triangular Arena.</div></div></div>
+  <div class="pi"><div class="pin">07</div><div class="pic"><div class="pit">Alliance Caravan</div><div class="pid">Random Raven drops per run. Caravan leader gets slightly better rewards. Participate consistently.</div></div></div>
+</div>
+
+<div class="blabel">Raven Fruit — How to Farm</div>
+<div class="g2">
+  <div class="card ct-support">
+    <div class="ctitle">Production Method</div>
+    <ul>
+      <li>Raven Fruit is produced passively over time by your Raven</li>
+      <li><strong style='color:#fff'>Collect every ~2 hours</strong> — it caps out quickly and overflow is wasted</li>
+      <li>Higher Raven level = faster fruit production rate</li>
+    </ul>
+  </div>
+  <div class="card ct-gold">
+    <div class="ctitle">Other Fruit Sources</div>
+    <ul>
+      <li>Event rewards and milestone chests</li>
+      <li>Alliance Duel Phase 1 scores Raven Fruit consumption</li>
+      <li><strong style='color:#fff'>Consume Fruit during Phase 1</strong> for double value</li>
+    </ul>
+  </div>
+</div>
+
+<div class="blabel">Raven Gear — How to Obtain</div>
+<div class="g3">
+  <div class="card"><div class="ctitle">Alliance Shop</div><p>20 Raven Gear Chests ≈ 19,800 Alliance Points. Most consistent farmable source.</p></div>
+  <div class="card"><div class="ctitle">Expedition Shop</div><p>Buy in batches. <strong style='color:#fff'>Save all chests for Alliance Duel Phase 3</strong> for double value.</p></div>
+  <div class="card"><div class="ctitle">Event Rewards</div><p>Raven Duel events, milestone chests, Pandemic Experience high-difficulty clears.</p></div>
+</div>
+<div class="warn"><span class="warn-i">!</span><span><b>Save ALL Raven Gear Chests for Alliance Duel Phase 3</b> (Tech Research phase). Opening them then gives you progress AND event scoring points simultaneously.</span></div>
+</section>
+
+<section class="section" id="technologies">
+<div class="sec-hdr">
+  <div><div class="sec-num">04 // TECHNOLOGIES</div><h2 class="sec-title">Technologies</h2></div>
+  <div class="sec-sub">Research gives permanent bonuses. Order saves weeks.</div>
+</div>
+<div class="blabel">Research Priority Order</div>
+<div class="plist">
+  <div class="pi"><div class="pin">01</div><div class="pic"><div class="pit">Development Branch</div><div class="pid">Max construction speed and research speed first. Reduces ALL base timers globally — highest compound return in the game.</div></div></div>
+  <div class="pi"><div class="pin">02</div><div class="pic"><div class="pit">Economic Branch</div><div class="pid">Gathering efficiency, storage capacity bonuses, additional production slots. Foundation for everything else.</div></div></div>
+  <div class="pi"><div class="pin">03</div><div class="pic"><div class="pit">Faction Combat Branch (your main faction only)</div><div class="pid">Research ONLY the branch matching your primary hero faction. Focused power beats spread average.</div></div></div>
+</div>
+<div class="tip"><span class="tip-i">KEY</span><span>Unlock <b>Lab Level 15</b> as soon as possible — required to access Alliance Duel research rewards.</span></div>
+<div class="blabel">Speedup Rules</div>
+<div class="g2">
+  <div class="card ct-support"><div class="ctitle" style="color:var(--support)">✓ Use speedups for</div><ul>
+    <li>Sanctuary level breakthroughs</li>
+    <li>High-tier research with global bonuses</li>
+    <li>Alliance Duel Phase 3 scoring window</li>
+    <li>Long-cycle projects (1+ day timers)</li>
+  </ul></div>
+  <div class="card ct-red"><div class="ctitle" style="color:var(--red)">✗ Do NOT use for</div><ul>
+    <li>Decorative or low-priority buildings</li>
+    <li>Defensive buildings without immediate need</li>
+    <li>Outside of Alliance Duel event phases</li>
+  </ul></div>
+</div>
+<div class="tip"><span class="tip-i">TIP</span><span>Start research lasting 1+ day <b>before Phase 3 opens</b>. When it finishes, <b>don't tap the completion button</b> until the phase is active — points register on the tap, not on the timer ending.</span></div>
+</section>
+
+<section class="section" id="soldiers">
+<div class="sec-hdr">
+  <div><div class="sec-num">05 // SOLDIERS</div><h2 class="sec-title">Soldiers</h2></div>
+  <div class="sec-sub">Tiers T1–T10. Tier gap is decisive in direct combat.</div>
+</div>
+<div class="blabel">Troop Tiers</div>
+<div class="tc"><table><thead><tr><th>Tier</th><th>How to Unlock</th></tr></thead>
+<tbody>
+  <tr><td><span class="badge bd">T1–T6</span></td><td>Standard building upgrades + Development research tree</td></tr>
+  <tr><td><span class="badge bg">T7–T9</span></td><td>Deep investment in the Soldiers research tree (requires Sanctuary 20+)</td></tr>
+  <tr><td><span class="badge bteal">T10</span></td><td>Elite Troop research branch — must be <strong style='color:#fff'>fully completed</strong> before T10 training unlocks</td></tr>
+</tbody></table></div>
+<div class="blabel">Training Priority</div>
+<div class="plist">
+  <div class="pi"><div class="pin">01</div><div class="pic"><div class="pit">Keep Training Grounds maxed</div><div class="pid">Always at the maximum level your Sanctuary allows. Highest-value building speedup target.</div></div></div>
+  <div class="pi"><div class="pin">02</div><div class="pic"><div class="pit">Advance Soldier research in parallel</div><div class="pid">Building level + research tree must advance together to unlock higher tiers.</div></div></div>
+  <div class="pi"><div class="pin">03</div><div class="pic"><div class="pit">Train continuously</div><div class="pid">Keep training active at all times — even when not planning to fight immediately. Build the stockpile now.</div></div></div>
+</div>
+<div class="tip"><span class="tip-i">TIP</span><span>Reach <b>Sanctuary Level 20+</b> to unlock Tier 7 troops — the first real competitive combat threshold.</span></div>
+<div class="warn"><span class="warn-i">!</span><span><b>Common mistake:</b> Training large quantities of low-tier troops instead of pushing toward higher tiers. Tier gap is decisive — quantity does not compensate for tier difference.</span></div>
+</section>
+
+<section class="section" id="buildings">
+<div class="sec-hdr">
+  <div><div class="sec-num">06 // BUILDINGS</div><h2 class="sec-title">Buildings</h2></div>
+  <div class="sec-sub">Everything is gated behind building levels. Order matters enormously.</div>
+</div>
+
+<div class="tblock"><div class="thdr t1">
+  <span class="tlbl">Tier 1</span>
+  <span class="tname">Production & Survival</span>
+  <span class="tpri">Always first priority</span>
+</div><div class="tbody2">
+  <div class="card"><div class="ctitle">Storage Buildings</div><ul>
+    <li>Warehouses & Granaries — max before raising Sanctuary</li>
+    <li>Without enough storage, offline resources overflow and are lost</li>
+  </ul></div>
+  <div class="card"><div class="ctitle">Core Production</div><ul>
+    <li><strong style="color:#fff">Farm</strong> — grain for population & troops</li>
+    <li><strong style="color:#fff">Lumberyard</strong> — timber for construction</li>
+    <li><strong style="color:#fff">Herb Garden</strong> — herbs (most common bottleneck)</li>
+    <li><strong style="color:#fff">Antitoxin Workshop</strong> — antitoxin for hero upgrades and events</li>
+  </ul></div>
+</div></div>
+
+<div class="tblock"><div class="thdr t2">
+  <span class="tlbl">Tier 2</span>
+  <span class="tname">Technology & Economy</span>
+  <span class="tpri">Sync with Sanctuary</span>
+</div><div class="tbody2">
+  <div class="card"><div class="ctitle">Research Labs</div><ul>
+    <li>Upgrade synchronized with Sanctuary level</li>
+    <li>2 active labs drastically cuts all timers</li>
+    <li>Required at Level 15 for Alliance Duel research rewards</li>
+  </ul></div>
+  <div class="card"><div class="ctitle">Sanctuary HQ</div><ul>
+    <li>Unlocks new buildings, higher caps, extra build queues</li>
+    <li>Raise <strong style='color:#fff'>only after</strong> production, storage and power are stable</li>
+  </ul></div>
+</div></div>
+
+<div class="tblock"><div class="thdr t3">
+  <span class="tlbl">Tier 3</span>
+  <span class="tname">Medical Buildings</span>
+  <span class="tpri">Dynamic priority</span>
+</div><div class="tbody1"><div class="card"><div class="ctitle">Hospitals & Wards</div><ul>
+  <li>Determine max treatable wounded troops and healing speed</li>
+  <li>Low priority normally — raise immediately during Rat Swarm events or heavy PvP</li>
+</ul></div></div></div>
+
+<div class="tblock"><div class="thdr t4">
+  <span class="tlbl">Tier 4</span>
+  <span class="tname">Combat & Defense</span>
+  <span class="tpri">Meet minimum, max before wars</span>
+</div><div class="tbody2">
+  <div class="card"><div class="ctitle">Training Camps / Barracks</div><ul>
+    <li>Increase troop capacity and training speed</li>
+    <li>Always at max Sanctuary-allowed level</li>
+  </ul></div>
+  <div class="card"><div class="ctitle">Walls / Watchtowers</div><ul>
+    <li>Basic defense — meet minimum for Sanctuary advancement</li>
+    <li>Fully max before large PvP events or server wars</li>
+  </ul></div>
+</div></div>
+
+<div class="tblock"><div class="thdr t5">
+  <span class="tlbl">Tier 5</span>
+  <span class="tname">Exploration & Auxiliaries</span>
+  <span class="tpri">Last — after everything else</span>
+</div><div class="tbody1"><div class="card"><div class="ctitle">Intelligence Centers, Radars & Decoratives</div><ul>
+  <li>Unlock wasteland exploration and survivor recruitment</li>
+  <li>No direct combat impact — upgrade only when all core buildings are maxed</li>
+</ul></div></div></div>
+
+<div class="blabel">Sanctuary Upgrade Requirements — Levels 1–30</div>
+<p style="font-size:12px;color:var(--text2);margin-bottom:10px">Data from lastasylumplague.com. <b>Original Time</b> = base time before any reductions from Builder's Hut, research, Alliance help or Curios. Levels 2–7 show only Build Time (no separate Original Time listed). Troop tier gates confirmed by community.</p><div class="tw"><div class="tc" style="overflow-x:auto;margin-bottom:8px"><table><thead><tr><th>Lvl</th><th>Farm &amp; Wood</th><th>Herbs</th><th>Stars</th><th>Required Buildings</th><th>Original Time</th><th>Unlocks</th></tr></thead><tbody>
+<tr><td style="text-align:center">2</td><td>32</td><td>—</td><td style="text-align:center">—</td><td style="font-size:11.5px">—</td><td style="white-space:nowrap;text-align:center"><span style="color:var(--text3)">same as build</span></td><td style="font-size:12px">New Herb Garden</td></tr>
+<tr><td style="text-align:center">3</td><td>983</td><td>—</td><td style="text-align:center">17</td><td style="font-size:11.5px">—</td><td style="white-space:nowrap;text-align:center"><span style="color:var(--text3)">same as build</span></td><td style="font-size:12px">Builder's Hut, Herb Storage, Lumber Depot, Granary</td></tr>
+<tr><td style="text-align:center">4</td><td>2,598</td><td>—</td><td style="text-align:center">19</td><td style="font-size:11.5px">Lumber Depot Lv.1 · Granary Lv.1 · Herb Storage Lv.1</td><td style="white-space:nowrap;text-align:center"><span style="color:var(--text3)">same as build</span></td><td style="font-size:12px">Tavern, Walls, New Lumberyard, New Farm, New Herb Garden</td></tr>
+<tr><td style="text-align:center">5</td><td>19.7K</td><td>—</td><td style="text-align:center">28</td><td style="font-size:11.5px">Walls Lv.3</td><td style="white-space:nowrap;text-align:center"><span style="color:var(--text3)">same as build</span></td><td style="font-size:12px">Antitoxin Workshop, Gear Workshop, Squad 1, Weaving Workshop, Smelting Workshop</td></tr>
+<tr><td style="text-align:center">6</td><td>92.7K</td><td>—</td><td style="text-align:center">47</td><td style="font-size:11.5px">Walls Lv.5</td><td style="white-space:nowrap;text-align:center"><span style="color:var(--text3)">same as build</span></td><td style="font-size:12px">Barracks, Scout Squad, Nomad Trader, Infirmary, Falcon Tower, Alliance Hall, 2× TG</td></tr>
+<tr style="background:rgba(201,168,76,0.05)"><td style="text-align:center"><strong style="color:var(--gold-lt)">7</strong></td><td>236K</td><td>—</td><td style="text-align:center">61</td><td style="font-size:11.5px">Training Grounds Lv.4 · Alliance Hall Lv.3</td><td style="white-space:nowrap;text-align:center"><span style="color:var(--text3)">same as build</span></td><td style="font-size:12px"><b>Warrior Statue, Raven Nest, 1st Lab, Arena</b></td></tr>
+<tr><td style="text-align:center">8</td><td>396K</td><td>—</td><td style="text-align:center">80</td><td style="font-size:11.5px">Training Grounds Lv.6 · Alliance Hall Lv.5</td><td style="white-space:nowrap;text-align:center">3:01:35</td><td style="font-size:12px">Squad slot 2, New Lumberyard, New Farm, Watchtower, Curio Hall, New Infirmary</td></tr>
+<tr><td style="text-align:center">9</td><td>606K</td><td>209K</td><td style="text-align:center">96</td><td style="font-size:11.5px">Walls Lv.8 · Alliance Hall Lv.7</td><td style="white-space:nowrap;text-align:center">4:16:50</td><td style="font-size:12px">Monument, 2nd Lab (purchasable), Black Ops</td></tr>
+<tr><td style="text-align:center">10</td><td>749K</td><td>233K</td><td style="text-align:center">112</td><td style="font-size:11.5px">Walls Lv.9 · Infirmary Lv.7</td><td style="white-space:nowrap;text-align:center">5:35:23</td><td style="font-size:12px">Private Stable, Alliance Stable, New Antitoxin Workshop, New Smelting Workshop</td></tr>
+<tr><td style="text-align:center">11</td><td>1.9M</td><td>602K</td><td style="text-align:center">142</td><td style="font-size:11.5px">Training Grounds Lv.10 · 1st Lab Lv.7</td><td style="white-space:nowrap;text-align:center">7:14:03</td><td style="font-size:12px">Warlock Statue, New Scout Squad</td></tr>
+<tr><td style="text-align:center">12</td><td>3.1M</td><td>959K</td><td style="text-align:center">155</td><td style="font-size:11.5px">1st Lab Lv.11 · Walls Lv.10 · Antitoxin Workshop Lv.7</td><td style="white-space:nowrap;text-align:center">9:24:17</td><td style="font-size:12px">New Lumberyard, New Farm</td></tr>
+<tr><td style="text-align:center">13</td><td>3.5M</td><td>1.1M</td><td style="text-align:center">173</td><td style="font-size:11.5px">1st Lab Lv.12 · Alliance Hall Lv.11 · Farm Lv.7</td><td style="white-space:nowrap;text-align:center">12:13:33</td><td style="font-size:12px">Ranger Statue, Infirmary, New Antitoxin Workshop</td></tr>
+<tr><td style="text-align:center">14</td><td>4.9M</td><td>1.6M</td><td style="text-align:center">193</td><td style="font-size:11.5px">1st Lab Lv.13 · Warrior Statue Lv.12 · Lumberyard Lv.7</td><td style="white-space:nowrap;text-align:center">15:53:38</td><td style="font-size:12px">New Lumberyard, New Farm</td></tr>
+<tr style="background:rgba(201,168,76,0.05)"><td style="text-align:center"><strong style="color:var(--gold-lt)">15</strong></td><td>6.4M</td><td>2.3M</td><td style="text-align:center">201</td><td style="font-size:11.5px">1st Lab Lv.14 · Training Grounds Lv.14 · Herb Garden Lv.7</td><td style="white-space:nowrap;text-align:center">22:15:05</td><td style="font-size:12px"><b>Raven Workshop</b>, New Barracks</td></tr>
+<tr><td style="text-align:center">16</td><td>11.9M</td><td>4.0M</td><td style="text-align:center">215</td><td style="font-size:11.5px">Warrior Statue Lv.14 · 1st Lab Lv.15 · Granary Lv.7</td><td style="white-space:nowrap;text-align:center">1D 07:09</td><td style="font-size:12px">2× New Antitoxin Workshop, New Smelting Workshop</td></tr>
+<tr><td style="text-align:center">17</td><td>16.3M</td><td>5.0M</td><td style="text-align:center">225</td><td style="font-size:11.5px">1st Lab Lv.16 · Barracks Lv.15 · Lumber Depot Lv.7</td><td style="white-space:nowrap;text-align:center">1D 19:36</td><td style="font-size:12px">New Herb Garden, New Training Grounds</td></tr>
+<tr><td style="text-align:center">18</td><td>27.1M</td><td>9.0M</td><td style="text-align:center">231</td><td style="font-size:11.5px">1st Lab Lv.17 · Training Grounds Lv.17 · Herb Storage Lv.7</td><td style="white-space:nowrap;text-align:center">2D 13:03</td><td style="font-size:12px">New Weaving Workshop, New Infirmary</td></tr>
+<tr><td style="text-align:center">19</td><td>31.1M</td><td>10.8M</td><td style="text-align:center">237</td><td style="font-size:11.5px">1st Lab Lv.18 · Warrior Statue Lv.17 · Antitoxin Lv.10</td><td style="white-space:nowrap;text-align:center">3D 13:28</td><td style="font-size:12px">New Herb Garden, New Scout Squad</td></tr>
+<tr style="background:rgba(201,168,76,0.05)"><td style="text-align:center"><strong style="color:var(--gold-lt)">20</strong></td><td>57.0M</td><td>17.5M</td><td style="text-align:center">247</td><td style="font-size:11.5px">1st Lab Lv.19 · Alliance Hall Lv.18 · Farm Lv.10</td><td style="white-space:nowrap;text-align:center">4D 23:40</td><td style="font-size:12px"><b style="color:var(--gold-lt)">Squad slot 3</b>, New Barracks, New Smelting Workshop<br><small style="color:var(--gold)">▶ T7 troops: TG Lv.20</small></td></tr>
+<tr><td style="text-align:center">21</td><td>81.2M</td><td>26.3M</td><td style="text-align:center">254</td><td style="font-size:11.5px">1st Lab Lv.20 · Training Grounds Lv.20 · Lumberyard Lv.10</td><td style="white-space:nowrap;text-align:center">6D 16:20</td><td style="font-size:12px">New Weaving Workshop</td></tr>
+<tr><td style="text-align:center">22</td><td>106M</td><td>34.8M</td><td style="text-align:center">260</td><td style="font-size:11.5px">1st Lab Lv.21 · Warrior Statue Lv.21 · Herb Garden Lv.10</td><td style="white-space:nowrap;text-align:center">8D 16:26</td><td style="font-size:12px">—</td></tr>
+<tr><td style="text-align:center">23</td><td>137M</td><td>40.4M</td><td style="text-align:center">270</td><td style="font-size:11.5px">1st Lab Lv.22 · Infirmary Lv.22 · Granary Lv.10</td><td style="white-space:nowrap;text-align:center">11D 06:58</td><td style="font-size:12px">—</td></tr>
+<tr style="background:rgba(201,168,76,0.05)"><td style="text-align:center"><strong style="color:var(--gold-lt)">24</strong></td><td>168M</td><td>55.1M</td><td style="text-align:center">282</td><td style="font-size:11.5px">1st Lab Lv.23 · Walls Lv.23 · Lumber Depot Lv.10</td><td style="white-space:nowrap;text-align:center">15D 19:21</td><td style="font-size:12px"><small style="color:var(--gold)">▶ T8 troops: TG Lv.24</small></td></tr>
+<tr><td style="text-align:center">25</td><td>260M</td><td>91.2M</td><td style="text-align:center">292</td><td style="font-size:11.5px">1st Lab Lv.24 · Training Grounds Lv.24 · Herb Storage Lv.10</td><td style="white-space:nowrap;text-align:center">22D 03:05</td><td style="font-size:12px">—</td></tr>
+<tr><td style="text-align:center">26</td><td>362M</td><td>115M</td><td style="text-align:center">304</td><td style="font-size:11.5px">1st Lab Lv.25 · Warrior Statue Lv.25 · Antitoxin Lv.13</td><td style="white-space:nowrap;text-align:center">30D 23:32</td><td style="font-size:12px">—</td></tr>
+<tr><td style="text-align:center">27</td><td>512M</td><td>158M</td><td style="text-align:center">314</td><td style="font-size:11.5px">1st Lab Lv.26 · Training Grounds Lv.26 · Farm Lv.13</td><td style="white-space:nowrap;text-align:center">43D 08:57</td><td style="font-size:12px"><small style="color:var(--gold)">▶ T9 troops: TG Lv.27</small></td></tr>
+<tr><td style="text-align:center">28</td><td>684M</td><td>221M</td><td style="text-align:center">326</td><td style="font-size:11.5px">1st Lab Lv.27 · Barracks Lv.27 · Lumberyard Lv.13</td><td style="white-space:nowrap;text-align:center">60D 17:20</td><td style="font-size:12px">—</td></tr>
+<tr><td style="text-align:center">29</td></td><td>995M</td><td>301M</td><td style="text-align:center">326</td><td style="font-size:11.5px">1st Lab Lv.28 · Alliance Hall Lv.28 · Herb Garden Lv.13</td><td style="white-space:nowrap;text-align:center">78D 22:32</td><td style="font-size:12px">—</td></tr>
+<tr style="background:rgba(201,168,76,0.05)"><td style="text-align:center"><strong style="color:var(--gold-lt)">30</strong><td>1.3B</td><td>415M</td><td style="text-align:center">326</td><td style="font-size:11.5px">1st Lab Lv.29 · Training Grounds Lv.29 · Antitoxin Lv.15</td><td style="white-space:nowrap;text-align:center">102D 14:53</td><td style="font-size:12px"><small style="color:var(--gold)">▶ T10 troops: TG Lv.30 (= Sanctuary Lv.30)</small></td></tr>
+</tbody></table></div></div>
+
+<div class="tip"><span class="tip-i">TIP</span><span><b>Key milestones:</b> Lv7 → First Lab + Raven Nest (start Raven farming immediately). Lv9 → Herbs start being required. Lv15 → Raven Workshop unlocks. Lv20 → Squad slot 3 + T7 troop gate. Lv24 → T8 troop gate. Lv27 → T9 troop gate. Lv29 → T10 troop gate. Always pre-upgrade required buildings before attempting the next Sanctuary level.</span></div>
+
+<div class="tip"><span class="tip-i">RULE</span><span><b>Production → Storage → Research → Sanctuary → Defense.</b> Never rush the Sanctuary before the resource foundation can support it.</span></div>
+</section>
+
+<section class="section" id="combat">
+<div class="sec-hdr">
+  <div><div class="sec-num">07 // COMBAT</div><h2 class="sec-title">Combat Mechanics</h2></div>
+  <div class="sec-sub">Understanding phases gives real strategic advantage.</div>
+</div>
+<div class="blabel">Damage Types</div>
+<div class="g2">
+  <div class="card ct-gold"><div class="ctitle" style="color:var(--gold)">Physical Damage (orange)</div><ul>
+    <li>Melee and weapon-based attacks</li>
+    <li>Reduced by the <strong style='color:#fff'>Armor</strong> stat</li>
+  </ul></div>
+  <div class="card ct-blue"><div class="ctitle" style="color:var(--blue)">Energy Damage (blue)</div><ul>
+    <li>Magical abilities, Warlock heroes</li>
+    <li>Reduced by the <strong style='color:#fff'>Boots</strong> stat</li>
+  </ul></div>
+</div>
+<div class="blabel">Battle Phases</div>
+<div class="plist">
+  <div class="pi"><div class="pin" style="background:rgba(62,207,178,.1);color:var(--teal)">1</div><div class="pic"><div class="pit">Settling Phase</div><div class="pid">Both squads split into sub-groups. Frontline tanks engage each other while backline heroes support. Two simultaneous fights.</div></div></div>
+  <div class="pi"><div class="pin" style="background:rgba(201,168,76,.1);color:var(--gold)">2</div><div class="pic"><div class="pit">Tipping Phase</div><div class="pid">Once a frontline hero falls, all enemy attacks focus on the remaining frontline. Sudden momentum shift — this is where battles are usually decided.</div></div></div>
+  <div class="pi"><div class="pin" style="background:rgba(224,82,82,.1);color:var(--red)">3</div><div class="pic"><div class="pit">Routing Phase</div><div class="pid">Both frontlines down. Backlines become exposed. The side that lost its frontline first almost always collapses.</div></div></div>
+</div>
+<div class="blabel">Hero Skills</div>
+<div class="g2">
+  <div class="card"><div class="ctitle">Active Skills</div><ul>
+    <li>Trigger when yellow energy bar fills</li>
+    <li>Can be manually activated — use on key moments vs bosses</li>
+    <li>Ultimate: ~15s cooldown, largest single impact</li>
+  </ul></div>
+  <div class="card"><div class="ctitle">Passive Skills</div><ul>
+    <li>Always active, no trigger needed</li>
+    <li>Attack/defense bonuses, team auras</li>
+    <li>Upgraded via Star Level and Skill Badges — invest only in core squad</li>
+  </ul></div>
+</div>
+</section>
+
+<section class="section" id="alliance">
+<div class="sec-hdr">
+  <div><div class="sec-num">08 // ALLIANCE DUEL</div><h2 class="sec-title">Alliance Duel</h2></div>
+  <div class="sec-sub">6-phase weekly event. Hoard resources, deploy at the right phase.</div>
+</div>
+<div class="info"><span class="info-i">INFO</span><span>Core strategy: <b>accumulate resources between events and spend them during the correct scoring phase.</b> Same resources, right timing = far more points than spending casually throughout the week.</span></div>
+<div class="blabel">Phase Breakdown</div>
+<div style="overflow-x:auto;margin-bottom:14px"><table style="width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius)"><thead><tr style="background:var(--ink2)"><th style="font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding:9px 12px;text-align:left;border-bottom:1px solid var(--border2);white-space:nowrap;width:90px">Phase</th><th style="font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding:9px 12px;text-align:left;border-bottom:1px solid var(--border2);width:38%">What scores points</th><th style="font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding:9px 12px;text-align:left;border-bottom:1px solid var(--border2)">Strategy</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;vertical-align:top;white-space:nowrap"><span class="badge bg">Phase 1</span><br><span style="font-family:var(--mono);font-size:9px;color:var(--text3)">Raven</span></td><td style="padding:10px 12px;vertical-align:top"><span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Raven Essence</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Raven Fruit</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Rallies</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Use 660 Antitoxin</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Gather grain/timber/herbs</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Falcon Quest</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Stamina</span></td><td style="padding:10px 12px;vertical-align:top;font-size:12.5px;color:var(--text2);line-height:1.5">Burn saved Raven Essence &amp; Fruit. Send squads gathering. If Raven Survival Battle is live, rallies score in both events simultaneously. Start buildings but <b>don't tap completions</b> — save them for Phase 2.</td></tr><tr style="border-bottom:1px solid var(--border);background:rgba(255,255,255,0.01)"><td style="padding:10px 12px;vertical-align:top;white-space:nowrap"><span class="badge bblue">Phase 2</span><br><span style="font-family:var(--mono);font-size:9px;color:var(--text3)">Construction</span></td><td style="padding:10px 12px;vertical-align:top"><span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Construction speedup</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Building Might</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">UR Covert Operation</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">UR Caravan</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Recruit Survivor</span></td><td style="padding:10px 12px;vertical-align:top;font-size:12.5px;color:var(--text2);line-height:1.5">Use building speedups and <b>tap held completions</b> from Phase 1. Run UR Caravans. Recruit survivors. Save tech speedups for Phase 3.</td></tr><tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;vertical-align:top;white-space:nowrap"><span class="badge bteal">Phase 3</span><br><span style="font-family:var(--mono);font-size:9px;color:var(--text3)">Research</span></td><td style="padding:10px 12px;vertical-align:top"><span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Falcon Quest</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Research speedup</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Study Scroll</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Tech Might</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Raven Gear Chests</span></td><td style="padding:10px 12px;vertical-align:top;font-size:12.5px;color:var(--text2);line-height:1.5"><b>Open all saved Raven Gear Chests now.</b> Deploy Falcon Quests. Use tech speedups. Tap held research completions — points register on the tap, not on the timer ending.</td></tr><tr style="border-bottom:1px solid var(--border);background:rgba(255,255,255,0.01)"><td style="padding:10px 12px;vertical-align:top;white-space:nowrap"><span class="badge bpurp">Phase 4</span><br><span style="font-family:var(--mono);font-size:9px;color:var(--text3)">Hero Growth</span></td><td style="padding:10px 12px;vertical-align:top"><span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Use Antitoxin</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Recruit Heroes</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">UR Shard</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">SSR Shard</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">SR Shard</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Skill Badge</span></td><td style="padding:10px 12px;vertical-align:top;font-size:12.5px;color:var(--text2);line-height:1.5">Invest saved hero resources — shards, skill badges, antitoxin. If Hero Survival Battle is live, actions score in both events. Save training speedups for Phase 5.</td></tr><tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;vertical-align:top;white-space:nowrap"><span class="badge bred">Phase 5</span><br><span style="font-family:var(--mono);font-size:9px;color:var(--text3)">Soldiers</span></td><td style="padding:10px 12px;vertical-align:top"><span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Falcon Quest</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Construction speedup</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Building Might</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Research speedup</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Tech Might</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Training Boost</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Train Soldiers</span></td><td style="padding:10px 12px;vertical-align:top;font-size:12.5px;color:var(--text2);line-height:1.5">Deploy training speedups. If Troops Training Survival Battle is live, training scores in both events. Use remaining construction completions.</td></tr><tr style="border-bottom:1px solid var(--border);background:rgba(255,255,255,0.01)"><td style="padding:10px 12px;vertical-align:top;white-space:nowrap"><span class="badge bw">Phase 6</span><br><span style="font-family:var(--mono);font-size:9px;color:var(--text3)">Raid</span></td><td style="padding:10px 12px;vertical-align:top"><span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Construction speedup</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">UR Covert Operation</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Research speedup</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Training Boost</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Healing speedup</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Defeat Soldiers</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">Soldier Losses</span> <span style="display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border);margin:2px 2px 2px 0">UR Caravan</span></td><td style="padding:10px 12px;vertical-align:top;font-size:12.5px;color:var(--text2);line-height:1.5"><b>PvP warfare.</b> Weaker members shield and support. Coordinate rallies before the phase starts. Heal wounded troops quickly.</td></tr></tbody></table></div>
+<div class="tip"><span class="tip-i">KEY</span><span><b>Pre-Build Strategy:</b> Start long builds and research before each phase opens. When they finish, <b>do not tap the completion</b> until the relevant phase is active. Points register on the tap — not when the timer ends.</span></div>
+<div class="tip"><span class="tip-i">TIP</span><span><b>Falcon Quests:</b> Each quest awards <b>10,000 event points</b>. Complete the tasks before each phase, but collect the reward only after the phase begins.</span></div>
+<div class="warn"><span class="warn-i">!</span><span><b>Survival Battle sync:</b> When a Survival Battle (Raven, Hero, or Troops Training) runs alongside its matching Alliance Duel phase, actions score points in both events simultaneously.</span></div>
+<div class="blabel">Key Alliance Activities</div>
+<div class="g2">
+  <div class="card ct-gold"><div class="ctitle">Alliance Caravan</div><ul>
+    <li>Regular participation → Alliance Points → Raven Essence</li>
+    <li>Leader gets better rewards — volunteer when possible</li>
+  </ul></div>
+  <div class="card ct-support"><div class="ctitle">Pandemic Experience</div><ul>
+    <li>Most rewarding event for Alliance Points</li>
+    <li>Higher difficulty = better rewards for everyone</li>
+  </ul></div>
+  <div class="card ct-ranger"><div class="ctitle">Hunt Battle</div><ul>
+    <li>Wave-based Blight clearing — only R4/R5 can initiate</li>
+    <li>Difficulty locked for entire event — choose wisely</li>
+  </ul></div>
+  <div class="card ct-warrior"><div class="ctitle">Rally Attacks</div><ul>
+    <li>Join all alliance rallies during Phase 6</li>
+    <li>A coordinated group defeats lone high-power players</li>
+  </ul></div>
+</div>
+<div class="warn"><span class="warn-i">!</span><span><b>PvP faction triangle:</b> Warriors > Rangers > Warlocks > Warriors. Know your opponent's main faction before Phase 6 raids.</span></div>
+</section>
+
+<section class="section" id="events">
+<div class="sec-hdr">
+  <div><div class="sec-num">09 // EVENTS</div><h2 class="sec-title">Events Guide</h2></div>
+  <div class="sec-sub">Individual event strategies for maximum rewards.</div>
+</div>
+
+<div class="evcard">
+  <div class="evhdr" style="border-left:3px solid var(--gold)">
+    <div><div class="evtitle">💎 Crystal Cluster Valley</div><div class="evtype">INDIVIDUAL PvP/PvE — Resource Gathering Race</div></div>
+  </div>
+  <div class="evbody"><p style="font-size:13px;color:var(--text2);line-height:1.5">Capture Crystal Cluster nodes, harvest Pure Crystals, and compete on the individual leaderboard. The primary ranking factor is Sacred Cave assault participation.</p>
+  <div class="evcols"><div><div class="evlbl">Strategy</div><p class="evli">Rush skills first: hunt Plague Rats until you unlock your 3rd Skill — don't stop for crystals yet</p><p class="evli">Once 3 skills active, leave one squad on cyclic gather, use remaining squads for rat hunting</p><p class="evli">Watch for Instant Clusters — rare short-lived nodes with massive loot</p><p class="evli">Lead assaults on the Sacred Cave — primary individual ranking factor</p></div><div><div class="evlbl">Key Notes</div><p class="evli">Two peak loot windows per round — save Stamina for these</p><p class="evli">You can attack and take over other players' collection points</p><p class="evli">Use Free Relocations to reposition base tactically mid-event</p></div></div></div>
+</div>
+
+<div class="evcard">
+  <div class="evhdr" style="border-left:3px solid var(--warrior)">
+    <div><div class="evtitle">⚔ Canyon Conquest</div><div class="evtype">ALLIANCE PvP — 3-Lane Territory Battle</div></div>
+  </div>
+  <div class="evbody"><p style="font-size:13px;color:var(--text2);line-height:1.5">Alliances battle across 3 lanes. Rewards scale heavily with final ranking. Every member participating matters.</p>
+  <div class="evcols"><div><div class="evlbl">Strategy</div><p class="evli">R4/R5 must assign lanes in Alliance Announcement before the event opens</p><p class="evli">Concentrate power in 1–2 lanes rather than spreading evenly</p><p class="evli">Shift players between lanes before timer ends if imbalanced</p></div><div><div class="evlbl">Key Notes</div><p class="evli">One absent player can drop a tier of rewards — participation matters</p><p class="evli">Rewards are very high — worth heavy participation</p></div></div></div>
+</div>
+
+<div class="evcard">
+  <div class="evhdr" style="border-left:3px solid var(--support)">
+    <div><div class="evtitle">⚗️ Elixir Scramble</div><div class="evtype">ALLIANCE PvP — 30-Minute Building Control Battle</div></div>
+  </div>
+  <div class="evbody"><p style="font-size:13px;color:var(--text2);line-height:1.5">Two alliances fight over 7 capturable buildings. Points generated per second by holdings. Won or lost before the battle starts — pre-battle preparation is decisive.</p>
+  <div class="evcols"><div><div class="evlbl">Building Priority</div><p class="evli">1st: Observation Platform — gives +10% point bonus to all buildings you hold</p><p class="evli">At min 10: Push Elixir Castle — 80 alliance pts/sec, highest value</p><p class="evli">Secure War Relic + Cursed Altar for combined 30% stat swing</p></div><div><div class="evlbl">Pre-Battle</div><p class="evli">Designate a single shot-caller — one voice, real-time decisions</p><p class="evli">Assign specific building targets before preparation stage ends</p></div></div></div>
+</div>
+
+<div class="evcard">
+  <div class="evhdr" style="border-left:3px solid var(--ranger)">
+    <div><div class="evtitle">🛡️ Survival Battle</div><div class="evtype">INDIVIDUAL — Periodic Scoring Events</div></div>
+  </div>
+  <div class="evbody"><p style="font-size:13px;color:var(--text2);line-height:1.5">Multiple types run periodically — Raven Survival Battle, Hero Survival Battle, Troops Training Survival Battle. Each aligns with a specific Alliance Duel phase.</p>
+  <div class="evcols"><div><div class="evlbl">Double-Dip Strategy</div><p class="evli">When a Survival Battle runs during its matching Alliance Duel phase, actions score in BOTH events simultaneously</p><p class="evli">Raven SB + Phase 1 | Hero SB + Phase 4 | Troops SB + Phase 5</p><p class="evli">Maximum efficiency at zero extra cost — just time your spending</p></div></div></div>
+</div>
+
+<div class="evcard">
+  <div class="evhdr" style="border-left:3px solid var(--purple)">
+    <div><div class="evtitle">👑 Demon Kings</div><div class="evtype">ALLIANCE PvE — Boss Hunt</div></div>
+  </div>
+  <div class="evbody"><p style="font-size:13px;color:var(--text2);line-height:1.5">A powerful boss appears on the map that can only be defeated via coordinated alliance effort. Rewards scale with damage contribution.</p>
+  <div class="evcols"><div><div class="evlbl">Strategy</div><p class="evli">Coordinate attack timing in alliance chat — staggered attacks waste buffs</p><p class="evli">Activate combat skill buffs before attacking — they have timers</p><p class="evli">Watch the HP threshold — killing blow gives bonus to the striking player</p></div><div><div class="evlbl">Key Notes</div><p class="evli">Every member should participate — even low-power hits count</p><p class="evli">Higher personal damage contribution = better individual reward tier</p></div></div></div>
+</div>
+
+<div class="evcard">
+  <div class="evhdr" style="border-left:3px solid var(--gold)">
+    <div><div class="evtitle">🧀 Cheese Trap</div><div class="evtype">ALLIANCE PvE — Rat Wave Defense</div></div>
+  </div>
+  <div class="evbody"><p style="font-size:13px;color:var(--text2);line-height:1.5">Alliance members defend against escalating rat waves. Lure rats into traps for bonus damage. Damage totals determine reward tiers.</p>
+  <div class="evcols"><div><div class="evlbl">Strategy</div><p class="evli">Cheese traps have limited uses — deploy only on elite/boss waves</p><p class="evli">Coordinate with alliance on shared defense nodes</p><p class="evli">Position Arthur as primary frontline — AoE ultimate hits multiple rats</p></div><div><div class="evlbl">Key Notes</div><p class="evli">Keep hero HP topped up between waves</p><p class="evli">Have heroes ready and positioned before wave peaks begin</p></div></div></div>
+</div>
+
+<div class="evcard">
+  <div class="evhdr" style="border-left:3px solid var(--warrior)">
+    <div><div class="evtitle">🏰 Kingdom Clash</div><div class="evtype">CROSS-SERVER — Server-Wide War (2026)</div></div>
+  </div>
+  <div class="evbody"><p style="font-size:13px;color:var(--text2);line-height:1.5">Your entire server competes as one Kingdom. All alliances contribute to the same score. Servers matched by age — consistent early development compounds into a significant advantage here.</p>
+  <div class="evcols"><div><div class="evlbl">Key Notes</div><p class="evli">Consistent daily play from everyone on the server matters — this is the long-term payoff</p><p class="evli">Alliance coordination during this event is the highest-stakes situation in the game</p></div></div></div>
+</div>
+</section>
+
+<section class="section" id="systems">
+<div class="sec-hdr">
+  <div><div class="sec-num">10 // SYSTEMS & TIPS</div><h2 class="sec-title">Systems & Advanced Tips</h2></div>
+  <div class="sec-sub">VIP, Titles, Falcon Tower, Expeditions, Curios & daily habits.</div>
+</div>
+
+<div class="blabel">VIP System</div>
+<div class="g2">
+  <div class="card ct-gold"><div class="ctitle">VIP Benefits</div><ul>
+    <li>Permanent % boosts to Food, Wood and Herb production</li>
+    <li>Bonuses to building speed, stamina and hero recruitment rates</li>
+    <li>Log in daily to collect free VIP points — small but compounds over time</li>
+    <li>VIP 6 and 8 are key milestones for production buff jumps</li>
+  </ul></div>
+  <div class="card"><div class="ctitle">VIP Investment Priority</div><ul>
+    <li>Monthly/Battle Pass first — best value for daily resources</li>
+    <li>Then direct spending toward UR hero banners for pity</li>
+    <li>F2P: invest spare Gems into VIP before buying resources directly</li>
+  </ul></div>
+</div>
+
+<div class="blabel">Royal City Titles (Minister System)</div>
+<div class="info"><span class="info-i">INFO</span><span>Players queue for each ministerial position in the Royal City. When your turn arrives you have <b>5 minutes</b> of the corresponding buff. Queue for the title matching what you're actively doing so you don't waste your window.</span></div>
+<div class="g3">
+  <div class="mcard">
+  <div class="mtitle">⚗️ Minister of Strategy</div>
+  <div class="mbuff">Infirmary cap <span>+30%</span></div><div class="mbuff">Healing speed <span>+25%</span></div>
+  <p class="mtip">Queue when expecting troop losses — before big PvP phases or Rat Swarm events.</p>
+</div>
+  <div class="mcard">
+  <div class="mtitle">🛡️ Minister of War</div>
+  <div class="mbuff">Training capacity <span>+25%</span></div><div class="mbuff">Training speed <span>+30%</span></div>
+  <p class="mtip">Queue when training troops — especially during Phase 5 of Alliance Duel.</p>
+</div>
+  <div class="mcard">
+  <div class="mtitle">🏗 Minister of Construction</div>
+  <div class="mbuff">Construction speed <span>+60%</span></div><div class="mbuff">Research speed <span>+35%</span></div>
+  <p class="mtip">Queue just before starting a major building upgrade. Best during Phase 2.</p>
+</div>
+  <div class="mcard">
+  <div class="mtitle">🔬 Minister of Development</div>
+  <div class="mbuff">Research speed <span>+60%</span></div><div class="mbuff">Construction speed <span>+35%</span></div>
+  <p class="mtip">Queue when starting a long research — best used during Phase 3 window.</p>
+</div>
+  <div class="mcard">
+  <div class="mtitle">🌾 Minister of Inner Court</div>
+  <div class="mbuff">Grain & timber output <span>+165%</span></div><div class="mbuff">Herb output <span>+155%</span></div>
+  <p class="mtip">Queue before going offline for an extended period — the production bonus keeps ticking.</p>
+</div>
+</div>
+<div class="tip"><span class="tip-i">TIP</span><span>Check the Royal City queue regularly and position yourself before you need the buff. A Minister of War buff wasted while you're in base is a buff that didn't fight.</span></div>
+
+<div class="blabel">Watchtower Expeditions</div>
+<div class="info"><span class="info-i">INFO</span><span>Watchtower Expeditions are a roadmap of challenges unlocked in the Watchtower. Each node opens at a specific time and you challenge it when you're ready — attempt them when they become available to accumulate Expedition Points.</span></div>
+<div class="g2">
+  <div class="card ct-support"><div class="ctitle">What to know</div><ul>
+    <li>Challenges open on a schedule — attempt them when they unlock rather than letting them sit</li>
+    <li>Higher-difficulty stages yield more Expedition Points, resources and recruit tickets</li>
+    <li>Expedition Points convert into <strong style='color:#fff'>Raven Essence and Raven Gear Chests</strong> in the Expedition Shop</li>
+  </ul></div>
+  <div class="card"><div class="ctitle">Expedition Shop Priorities</div><ul>
+    <li>30 Raven Essence for ~9,000 pts — top priority</li>
+    <li>Raven Gear Chests — buy and <strong style='color:#fff'>save for Alliance Duel Phase 3</strong></li>
+    <li>Skip basic resource purchases — Raven items are always better value</li>
+  </ul></div>
+</div>
+
+<div class="blabel">Falcon Tower</div>
+<div class="g2">
+  <div class="card ct-gold"><div class="ctitle">Daily Activities</div><ul>
+    <li>Primary source of Expedition Points — run activities here daily</li>
+    <li>Rewards include recruit tickets, resources and Raven Essence via Expedition Shop</li>
+    <li>Complete Falcon Quests here — save the collection for Alliance Duel phase starts</li>
+  </ul></div>
+  <div class="card"><div class="ctitle">Falcon Quest Timing</div><ul>
+    <li>Each Falcon Quest awards <strong style='color:#fff'>10,000 Alliance Duel points</strong></li>
+    <li>Complete tasks anytime — collect reward only when the correct phase is active</li>
+  </ul></div>
+</div>
+
+<div class="blabel">Curios System</div>
+<div class="g2">
+  <div class="card ct-carry"><div class="ctitle">What are Curios?</div>
+    <p>Special collectible items providing passive bonuses to your sanctuary. Earned through events, exploration and activities. Can be leveled up or combined. Each provides a unique bonus — production, combat, research speed, etc.</p>
+  </div>
+  <div class="card"><div class="ctitle">Curio Priority</div><ul>
+    <li>Combat stat Curios for your primary hero faction — highest immediate impact</li>
+    <li>Production-boosting Curios provide constant passive value</li>
+    <li>Don't invest heavily in low-rarity Curios — wait for SSR/UR upgrades</li>
+  </ul></div>
+</div>
+
+<div class="blabel">Resource Calendar — Weekly Coordination</div>
+<div class="tc"><table><thead><tr>
+  <th>Resource</th>
+  <th>Hold until</th>
+  <th>Also deploy during</th>
+</tr></thead><tbody>
+  <tr><td>Raven Essence / Fruit</td><td>Phase 1 opens</td><td>Raven Survival Battle</td></tr>
+  <tr><td>Building speedups</td><td>Phase 2 opens</td><td>Hold completion tap until phase is live</td></tr>
+  <tr><td>Tech speedups + Raven Chests</td><td>Phase 3 opens</td><td>Study Scrolls same window</td></tr>
+  <tr><td>Hero shards / Skill Badges / Antitoxin</td><td>Phase 4 opens</td><td>Hero Survival Battle</td></tr>
+  <tr><td>Troop training speedups</td><td>Phase 5 opens</td><td>Troops Training Survival Battle</td></tr>
+  <tr><td>Healing speedups</td><td>Phase 6 opens</td><td>After PvP raids to recover fast</td></tr>
+  <tr><td>Falcon Quest rewards</td><td>Relevant phase opens</td><td>Each phase — 10,000 pts each</td></tr>
+</tbody></table></div>
+
+<div class="blabel">Daily Habits — Non-Negotiables</div>
+<div class="g2">
+  <div class="card ct-gold"><div class="ctitle">Every Day</div><ul>
+    <li>Complete 60 Activity Points → 6 Raven Essence guaranteed</li>
+    <li>Collect Raven Fruit every ~2 hours (it caps quickly)</li>
+    <li>Check Alliance Caravan — join every run</li>
+    <li>Complete Falcon Tower daily challenges</li>
+    <li>Keep troop training queue running at all times</li>
+  </ul></div>
+  <div class="card"><div class="ctitle">Before Events</div><ul>
+    <li>Stack resources matching the next Alliance Duel phase</li>
+    <li>Pre-start long builds and research — hold completion taps</li>
+    <li>Save Falcon Quests for phase starts</li>
+    <li>Queue for Royal City titles matching your planned activity</li>
+  </ul></div>
+</div>
+
+<div class="divider"></div>
+<p style="font-size:13px;color:var(--text3);text-align:center;font-family:var(--mono);letter-spacing:.06em">Follow leadership · Stay active daily · Concentrate resources on your core squad · Time your taps</p>
+</section>
+
+</div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+const secs=document.querySelectorAll('.section[id]');
+const links=document.querySelectorAll('.nav-link');
+function setActive(){
+  let cur='';
+  const y=window.pageYOffset||document.documentElement.scrollTop;
+  secs.forEach(s=>{if(s.getBoundingClientRect().top+y-120<=y)cur=s.id;});
+  links.forEach(l=>{l.classList.toggle('active',l.getAttribute('href')==='#'+cur);});
+}
+window.addEventListener('scroll',setActive,{passive:true});
+setActive();
+
+links.forEach(l=>l.addEventListener('click',e=>{
+  const t=document.querySelector(l.getAttribute('href'));
+  if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+}));
+
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){e.target.style.animationDelay=(i*.04)+'s';e.target.classList.add('reveal');ro.unobserve(e.target);}
+  });
+},{threshold:.06});
+document.querySelectorAll('.card,.plist,.tc,.tblock,.tip,.warn,.info,.mrow,.squad,.evcard,.mcard,.ptable')
+  .forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>
